@@ -2,6 +2,8 @@
 
 **Raul Gonzalez-Nicolas**, December 2026. One value, new to our knowledge, for Erdős Problems
 [#552](https://www.erdosproblems.com/552) and [#85](https://www.erdosproblems.com/85). Computer-assisted proof.
+Archived at Zenodo: [10.5281/zenodo.25541246](https://doi.org/10.5281/zenodo.25541246) (version 1.0, without the Lean part). The DOI
+[10.5281/zenodo.25541245](https://doi.org/10.5281/zenodo.25541245) always leads to the latest version.
 
 **Theorem.** Every graph on 60 vertices with minimum degree at least 8 contains a 4-cycle. Hence R(C₄, K₁,₅₂) = 60.
 
@@ -18,7 +20,10 @@ Needs Python 3 and gcc, no other package.
 python3 src/check.py 8        # about 35 min of CPU time (2.5 min on 16 threads): the two explicit examples, the case lists, and the hash of all 3603 formulas against data/results_*.txt
 ```
 
-That does not repeat the solver runs, so it could not detect invented results; the next commands can. To repeat the runs (some hours on 16 threads; delete `data/results_*.txt` first, or give case names to redo a few):
+The value is also verified in Lean 4, in [`lean/`](lean/README.md): a theorem says that R(C₄, K₁,₅₂) = 60 if 3653 listed formulas are unsatisfiable, and a checker that is proved correct in Lean checks those formulas.
+Two things there come from `src/`, and neither has to be trusted: the solver is derived from `src/sat2.c`, and the list of representatives was generated with `src/cases_b.py` (Lean proves that it is complete).
+
+`src/check.py` does not repeat the solver runs, so it could not detect invented results; the next commands can. To repeat the runs (some hours on 16 threads; delete `data/results_*.txt` first, or give case names to redo a few):
 
 ```
 mkdir -p bin && gcc -O3 -march=native -o bin/sat2 src/sat2.c -lm && gcc -O3 -march=native -o bin/rupcheck2 src/rupcheck2.c
@@ -37,8 +42,9 @@ python3 src/run.py a 12 && python3 src/run.py b 12
 | `src/control.py`, `data/control40.txt` | positive control: the encoders must accept C₄-free regular graphs that exist, on 40 and 63 vertices, from every root |
 | `data/g59.txt` | C₄-free graph on 59 vertices with minimum degree 7 (lower bound) |
 | `data/lines63.txt` | 84 triples on 63 points (the graph of the corollary) |
+| `lean/` | the Lean verification; its README says what is proved and what has to be trusted |
 
-There is no formal (Lean) proof yet. The proofs themselves are not stored: they are checked while they are written, and `run.py` produces them again.
+The proofs themselves are not stored: they are checked while they are written, and `run.py` produces them again.
 
 ## What was known
 
@@ -60,7 +66,7 @@ It does not solve Problem #552 or Problem #85, which concern all n or all large 
 The argument, the programs and the text were produced by Claude (Opus 5.6, Anthropic) running in Claude Code, under the author's direction. A second instance of the same model, given no opinion
 on whether the claim was right, reviewed the work in two rounds. In the first, before the runs had finished, it enumerated the cases with its own programs, matched every clause of the 3603
 formulas to a rule derived from `PROOF.md`, and tried to make the checker accept false proofs. In the second it reviewed the corollary, the final results, `check.py`, `run.py` and `control.py`, and solved 15
-formulas again. It found no error in the argument; it found two incomplete justifications in the text, one incomplete subcase in the corollary, and defects in the package, which were repaired. Two harmless
+formulas again. It found no error in the argument; it found two incomplete justifications in the text, one incomplete subcase in the corollary, and defects in the package, which were repaired. A third instance reviewed the Lean part, see `lean/README.md`. Two harmless
 remarks on `rupcheck2.c` remain open: it accepts a contradictory cube (`run.py` never gives it a cube), and its reader assumes a well-formed formula file. No human expert has refereed the work.
 
 ## Licence

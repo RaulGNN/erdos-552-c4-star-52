@@ -1,4 +1,4 @@
-MIT License (the programs in src/ and .github/)
+MIT License (the programs in src/, lean/ and .github/)
 
 Copyright (c) 2026 Raul Gonzalez-Nicolas
 
@@ -16,3 +16,6 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEAL
 
 The text (README.md, PROOF.md) and the files in data/ are licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/).
+
+The definition SimpleGraph.graphRamsey in lean/Star52/Main.lean is copied from google-deepmind/formal-conjectures,
+Copyright 2026 The Formal Conjectures Authors, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
