@@ -1,0 +1,22 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formulas:                 # the examples, the case lists and the hashes of all 3603 formulas
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/check.py 4 | tee out.txt && grep -qx 'ALL OK' out.txt
+  sample:                   # the positive control, and a few formulas solved again with proof checking
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p bin && gcc -O3 -march=native -o bin/sat2 src/sat2.c -lm && gcc -O3 -march=native -o bin/rupcheck2 src/rupcheck2.c
+      - run: python3 src/control.py 4 | tee ctl.txt && grep -qx 'CONTROL OK' ctl.txt
+      - run: python3 src/run.py a 4 c0_0_0 c0_27_27 c0_5_18 | tee a.txt && test "$(grep -c ' rc=20 check=0 VERIFIED ' a.txt)" = 3
+      - run: python3 src/run.py b 4 r0_7 r1_30 r2_10 r3_60 | tee b.txt && test "$(grep -c ' rc=20 check=0 VERIFIED ' b.txt)" = 4
